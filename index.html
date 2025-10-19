@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>State Standards Alignment - Lesson 5.1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            overflow: hidden;
+        }
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        .header h1 {
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            font-size: 1.2em;
+            opacity: 0.95;
+        }
+        .lesson-info {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid rgba(255,255,255,0.3);
+            font-size: 1em;
+        }
+        .content {
+            padding: 40px;
+        }
+        .intro {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+            border-left: 5px solid #667eea;
+        }
+        .intro strong {
+            color: #667eea;
+        }
+        .standards-selector {
+            margin: 30px 0;
+        }
+        .standards-selector label {
+            display: block;
+            margin-bottom: 10px;
+            color: #667eea;
+            font-size: 1.1em;
+        }
+        .standards-selector select {
+            width: 100%;
+            padding: 12px;
+            font-size: 1em;
+            border: 2px solid #667eea;
+            border-radius: 5px;
+            background: white;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        .standards-selector select:hover {
+            border-color: #764ba2;
+        }
+        .standards-selector select:focus {
+            outline: none;
+            border-color: #764ba2;
+            box-shadow: 0 0 0 3px rgba(118, 75, 162, 0.1);
+        }
+        .standards-content {
+            display: none;
+            animation: fadeIn 0.3s;
+        }
+        .standards-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .standard-section {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+            border-left: 4px solid #667eea;
+        }
+        .standard-section h2 {
+            color: #667eea;
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+        .standard-section h3 {
+            color: #764ba2;
+            margin-top: 20px;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+        }
+        .standard-item {
+            background: #f9f9f9;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border-left: 3px solid #9c27b0;
+        }
+        .standard-code {
+            font-weight: 600;
+            color: #764ba2;
+            font-family: 'Courier New', monospace;
+        }
+        .standard-description {
+            margin-top: 8px;
+            color: #555;
+        }
+        .alignment-note {
+            background: #fff3e0;
+            padding: 15px;
+            border-radius: 5px;
+            border-left: 4px solid #ff9800;
+            margin-top: 15px;
+            font-style: italic;
+        }
+        .lesson-mapping {
+            background: #e8f5e9;
+            padding: 15px;
+            border-radius: 5px;
+            margin-top: 10px;
+        }
+        .lesson-mapping strong {
+            color: #2e7d32;
+        }
+        ul {
+            margin: 10px 0;
+            padding-left: 25px;
+        }
+        li {
+            margin: 8px 0;
+        }
+        .print-button {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1em;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            z-index: 1000;
+        }
+        .print-button:hover {
+            background: #764ba2;
+        }
+        @media print {
+            .print-button, .standards-selector {
+                display: none;
+            }
+            .standards-content {
+                display: block !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>State Standards Alignment</h1>
+            <div class="subtitle">Understanding AI: A Conceptual Approach</div>
+            <div class="lesson-info">Chapter 5, Lesson 5.1: Understanding AI Predictions</div>
+        </div>
+        
+        <button class="print-button" onclick="window.print()">🖨️ Print Standards</button>
+        
+        <div class="content">
+            <div class="intro">
+                <p><strong>Lesson 5.1</strong> is a Lesson Day introducing probability and confidence as mathematical foundations of AI predictions. Students bridge from Chapter 4's discovery of biased, overconfident AI predictions to understanding WHY this happens mathematically. Through relatable examples (basketball games, weather forecasts), students learn that AI doesn't "see the future" but makes educated guesses based on patterns. The lesson emphasizes distinguishing between probability (likelihood of outcome) and confidence (accuracy of calculation), preparing students for hands-on experimentation in Lesson 5.2.</p>
+            </div>
+
+            <div class="standards-selector">
+                <label for="standards-select">Select Standards Framework:</label>
+                <select id="standards-select" onchange="showStandards(this.value)">
+                    <option value="">-- Choose State Standards --</option>
+                    <option value="texas">Texas (TEKS)</option>
+                    <option value="california">California</option>
+                    <option value="florida">Florida</option>
+                    <option value="newyork">New York</option>
+                    <option value="pennsylvania">Pennsylvania</option>
+                    <option value="illinois">Illinois</option>
+                    <option value="ohio">Ohio</option>
+                    <option value="georgia">Georgia</option>
+                    <option value="northcarolina">North Carolina</option>
+                    <option value="michigan">Michigan</option>
+                    <option value="virginia">Virginia</option>
+                    <option value="washington">Washington</option>
+                    <option value="mississippi">Mississippi</option>
+                    <option value="colorado">Colorado</option>
+                    <option value="ccss">Common Core State Standards (CCSS) - Math</option>
+                    <option value="ngss">Next Generation Science Standards (NGSS)</option>
+                    <option value="iste">ISTE Standards for Students</option>
+                    <option value="csta">CSTA K-12 Computer Science Standards</option>
+                    <option value="c3">C3 Framework for Social Studies</option>
+                </select>
+            </div>
+
+            <!-- Common Core Math Standards -->
+            <div id="ccss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Common Core State Standards - Mathematics</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 5.1 develops conceptual understanding of probability without formal calculations, emphasizing interpretation of probability and confidence in real-world decision-making contexts.
+                    </div>
+
+                    <h3>Statistics & Probability (Grades 9-12)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">HSS.CP.A.1</div>
+                        <div class="standard-description">Describe events as subsets of a sample space (the set of outcomes) using characteristics (or categories) of the outcomes, or as unions, intersections, or complements of other events.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Students learn that AI predictions represent likelihood of events occurring, understanding probability as a way of expressing uncertainty about outcomes (rain/no rain, win/loss, spam/not spam).</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">HSS.IC.A.1</div>
+                        <div class="standard-description">Understand statistics as a process for making inferences about population parameters based on a random sample from that population.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Students discover that AI confidence comes from analyzing training data patterns—the more similar historical data exists, the more confident AI can be in its probability calculations.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">HSS.IC.B.6</div>
+                        <div class="standard-description">Evaluate reports based on data.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Students learn to evaluate AI predictions by considering both probability AND confidence levels, understanding that both numbers inform smart decision-making.</div>
+                    </div>
+
+                    <h3>Mathematical Practices</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">MP.2</div>
+                        <div class="standard-description">Reason abstractly and quantitatively.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Students reason about probability as abstract representation of likelihood while connecting to concrete contexts (sports, weather, daily decisions).</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">MP.3</div>
+                        <div class="standard-description">Construct viable arguments and critique the reasoning of others.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Field journal reflections require students to construct arguments about when to trust AI predictions based on probability and confidence levels.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mississippi Standards -->
+            <div id="mississippi" class="standards-content">
+                <div class="standard-section">
+                    <h2>Mississippi College and Career Readiness Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 5.1 develops quantitative reasoning and critical evaluation skills essential for Mississippi's emphasis on college and career readiness in data-driven industries.
+                    </div>
+
+                    <h3>Mathematics - Statistics & Probability</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">MS-HS.S.IC.1</div>
+                        <div class="standard-description">Understand that statistics can be used to gain information about a population by examining a sample of the population.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Students learn that AI uses training data (sample) to make predictions about new situations, with confidence reflecting data quality and quantity.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">MS-HS.S.CP.1</div>
+                        <div class="standard-description">Describe events as subsets of a sample space using characteristics of the outcomes.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Three types of predictions (classification, numerical, behavioral) demonstrate how AI categorizes possible outcomes and assigns probabilities.</div>
+                    </div>
+
+                    <h3>Career and Technical Education</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">MS-CTE.2</div>
+                        <div class="standard-description">Apply academic and technical skills in career-focused learning experiences.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Understanding probability and confidence in AI predictions prepares students for careers in data science, business analytics, and any field using predictive AI tools.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Colorado Standards -->
+            <div id="colorado" class="standards-content">
+                <div class="standard-section">
+                    <h2>Colorado Academic Standards (CAS)</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 5.1 develops statistical reasoning and critical thinking about data-driven predictions, central to Colorado's emphasis on mathematical literacy in technology-integrated contexts.
+                    </div>
+
+                    <h3>Mathematics - Data Analysis, Statistics, and Probability</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">MA.HS.DA.1.1</div>
+                        <div class="standard-description">Use statistics appropriate to the shape of data distribution to compare center and spread of two or more different data sets.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Students understand that AI confidence varies based on training data characteristics—more data with consistent patterns yields higher confidence predictions.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">MA.HS.DA.2.1</div>
+                        <div class="standard-description">Understand and evaluate random processes underlying statistical experiments.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Students distinguish between predictable patterns (stable, data-rich domains) and inherently random events where AI predictions struggle regardless of confidence level.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">MA.HS.DA.3.1</div>
+                        <div class="standard-description">Make inferences and justify conclusions from sample surveys, experiments, and observational studies.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Field journal reflections require students to justify when AI predictions should be trusted based on probability and confidence analysis.</div>
+                    </div>
+
+                    <h3>Science - Earth and Space Science</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">SC.HS.3.3</div>
+                        <div class="standard-description">Analyze and interpret data to determine how natural hazards, resource distribution, and weather patterns affect human activity.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Weather prediction examples demonstrate how probability and confidence inform real decisions, connecting mathematical concepts to practical applications.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- NGSS -->
+            <div id="ngss" class="standards-content">
+                <div class="standard-section">
+                    <h2>Next Generation Science Standards (NGSS)</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 5.1 develops understanding of how models (AI predictions) represent systems and how uncertainty is quantified in scientific and technological contexts.
+                    </div>
+
+                    <h3>Crosscutting Concepts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">NGSS.CC.3</div>
+                        <div class="standard-description">Scale, Proportion, and Quantity</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Students learn that probability quantifies likelihood on a 0-100% scale, enabling comparison of prediction certainty across different domains.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">NGSS.CC.6</div>
+                        <div class="standard-description">Systems and System Models</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> AI predictions represent mathematical models of complex systems (sports, weather, human behavior), with confidence indicating model reliability.</div>
+                    </div>
+
+                    <h3>Science and Engineering Practices</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">NGSS.SEP.2</div>
+                        <div class="standard-description">Developing and Using Models</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Students understand that AI creates predictive models from training data, learning to evaluate model quality through probability and confidence metrics.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">NGSS.SEP.4</div>
+                        <div class="standard-description">Analyzing and Interpreting Data</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Students learn that AI analyzes training data to generate predictions, understanding how data quantity and quality affect prediction confidence.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">NGSS.SEP.5</div>
+                        <div class="standard-description">Using Mathematics and Computational Thinking</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Probability and confidence represent mathematical quantification of uncertainty, demonstrating how computational systems express degrees of certainty.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ISTE Standards -->
+            <div id="iste" class="standards-content">
+                <div class="standard-section">
+                    <h2>ISTE Standards for Students</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 5.1 develops critical evaluation of AI-generated predictions, essential for effective and responsible technology use across learning and career contexts.
+                    </div>
+
+                    <h3>1. Empowered Learner</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">1a. Articulate and set personal learning goals</div>
+                        <div class="standard-description">Students articulate and set personal learning goals, develop strategies leveraging technology to achieve them and reflect on the learning process itself to improve learning outcomes.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Field journal question 4 requires students to identify what they want to explore in tomorrow's lab, setting personal learning goals for probability experimentation.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">1c. Use technology to seek feedback</div>
+                        <div class="standard-description">Students use technology to seek feedback that informs and improves their practice and to demonstrate their learning in a variety of ways.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Students learn that AI predictions provide probabilistic feedback, preparing them to interpret and use confidence levels when seeking AI assistance.</div>
+                    </div>
+
+                    <h3>3. Knowledge Constructor</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3d. Build knowledge by actively exploring real-world issues</div>
+                        <div class="standard-description">Students build knowledge by actively exploring real-world issues and problems, developing ideas and theories and pursuing answers and solutions.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Real-world examples (sports, weather, medical diagnoses, loan approvals) demonstrate how probability and confidence affect consequential decisions.</div>
+                    </div>
+
+                    <h3>5. Computational Thinker</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">5b. Collect data or identify relevant data sets</div>
+                        <div class="standard-description">Students collect data or identify relevant data sets, use digital tools to analyze them, and represent data in various ways to facilitate problem-solving and decision-making.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Students learn that AI's training data determines prediction quality and confidence, understanding the relationship between data and computational outputs.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">5c. Break problems into component parts</div>
+                        <div class="standard-description">Students break problems into component parts, extract key information, and develop descriptive models to understand complex systems or facilitate problem-solving.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Students decompose AI predictions into two components (probability and confidence), learning to evaluate each separately for informed decision-making.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CSTA Standards -->
+            <div id="csta" class="standards-content">
+                <div class="standard-section">
+                    <h2>CSTA K-12 Computer Science Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 5.1 develops understanding of how AI systems quantify uncertainty and how users should interpret probabilistic outputs from computational systems.
+                    </div>
+
+                    <h3>Impacts of Computing (Grades 9-12)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-24</div>
+                        <div class="standard-description">Evaluate the ways computing impacts personal, ethical, social, economic, and cultural practices.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Students explore how AI predictions affect high-stakes decisions (medical diagnoses, loan approvals, criminal justice), connecting technical understanding to social implications.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3A-IC-27</div>
+                        <div class="standard-description">Use tools and methods for collaboration on a project to increase connectivity of people in different cultures and career fields.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Understanding probability and confidence enables effective collaboration with AI tools across domains, from creative work to technical analysis.</div>
+                    </div>
+
+                    <h3>Data & Analysis (Grades 9-12)</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">3A-DA-11</div>
+                        <div class="standard-description">Create interactive data visualizations using software tools to help others better understand real-world phenomena.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Three prediction scenarios (rain forecasts) demonstrate how visualizing both probability and confidence helps users make better decisions than probability alone.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3A-DA-12</div>
+                        <div class="standard-description">Create computational models that represent the relationships among different elements of data collected from a phenomenon or process.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Students learn that AI models calculate probability by analyzing relationships in training data (home advantage, team records, injuries, weather).</div>
+                    </div>
+
+                    <h3>Algorithms & Programming (Grades 9-12)</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">3B-AP-08</div>
+                        <div class="standard-description">Describe how artificial intelligence drives many software and physical systems.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Classification, numerical, and behavioral predictions demonstrate AI's role in diverse systems from spam filters to recommendation engines to forecasting tools.</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- C3 Framework -->
+            <div id="c3" class="standards-content">
+                <div class="standard-section">
+                    <h2>C3 Framework for Social Studies State Standards</h2>
+                    
+                    <div class="alignment-note">
+                        Lesson 5.1's inquiry-based approach to understanding AI predictions aligns with C3's emphasis on developing questions, gathering evidence, and making informed decisions based on data analysis.
+                    </div>
+
+                    <h3>Dimension 2: Applying Disciplinary Concepts</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D2.Eco.1.9-12</div>
+                        <div class="standard-description">Analyze how incentives influence choices that may result in policies with a range of costs and benefits for different groups.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Students analyze how AI prediction confidence affects decision-making in consequential contexts (medical diagnoses, loan approvals), understanding cost-benefit analysis under uncertainty.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D2.His.3.9-12</div>
+                        <div class="standard-description">Use questions generated about individuals and groups to assess how the significance of their actions changes over time and is shaped by the historical context.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Bridge from Chapter 4 shows how historical biases in training data shape AI's "confident" predictions, connecting past patterns to present technological outcomes.</div>
+                    </div>
+
+                    <h3>Dimension 3: Evaluating Sources and Using Evidence</h3>
+                    
+                    <div class="standard-item">
+                        <div class="standard-code">D3.1.9-12</div>
+                        <div class="standard-description">Gather relevant information from multiple sources representing a wide range of views while using the origin, authority, structure, context, and corroborative value of the sources to guide the selection.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Students learn to evaluate AI predictions as information sources, considering confidence level as a measure of prediction "authority" and reliability.</div>
+                    </div>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D3.4.9-12</div>
+                        <div class="standard-description">Refine claims and counterclaims attending to precision, significance, and knowledge conveyed through the claim while pointing out the strengths and limitations of both.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Field journal reflections require students to make claims about when to trust AI predictions while acknowledging limitations (inherent unpredictability, limited data).</div>
+                    </div>
+
+                    <h3>Dimension 4: Communicating Conclusions</h3>
+
+                    <div class="standard-item">
+                        <div class="standard-code">D4.2.9-12</div>
+                        <div class="standard-description">Construct explanations using sound reasoning, correct sequence, examples, and details with significant and pertinent information and data, while acknowledging the strengths and weaknesses of the explanation given its purpose.</div>
+                        <div class="lesson-mapping"><strong>Lesson 5.1 Alignment:</strong> Students construct explanations of probability vs. confidence using concrete examples, acknowledging when predictions work well vs. struggle.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div><!-- End content -->
+    </div><!-- End container -->
+
+    <script>
+        function showStandards(value) {
+            // Hide all standards content
+            const allContent = document.querySelectorAll('.standards-content');
+            allContent.forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Show selected standards
+            if (value) {
+                const selectedContent = document.getElementById(value);
+                if (selectedContent) {
+                    selectedContent.classList.add('active');
+                }
+            }
+        }
+    </script>
+</body>
+</html>
